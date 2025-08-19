@@ -1,15 +1,26 @@
 import Footer from "../components/layout/Footer";
 import Header from "../components/layout/Header";
-import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { useState, useEffect } from "react";
 import { findPatientByCedula } from "../data/patients";
 import { FaUserMd, FaClipboardCheck, FaShieldAlt } from 'react-icons/fa';
 
 export default function Home() {
     const navigate = useNavigate();
+    const location = useLocation();
     const [cedula, setCedula] = useState("");
     const [error, setError] = useState("");
     const [isLoading, setIsLoading] = useState(false);
+    const [successMessage, setSuccessMessage] = useState("");
+
+    // Verificar si hay mensaje de éxito en el state
+    useEffect(() => {
+        if (location.state?.success) {
+            setSuccessMessage(location.state.message);
+            // Limpiar el state después de mostrar el mensaje
+            navigate(location.pathname, { replace: true });
+        }
+    }, [location.state, navigate]);
 
     const handleSubmit = async () => {
         if (!cedula.trim()) {
@@ -66,13 +77,28 @@ export default function Home() {
             <Header />
             <div className="w-full flex flex-col lg:flex-row min-h-screen">
                 {/* Sección de Login - Responsive */}
-                <div className="w-full lg:w-1/2 min-h-screen flex flex-col items-center justify-center bg-gray-50 p-4">
-                    <div className="bg-white p-6 md:p-8 rounded-2xl shadow-xl w-full max-w-md border-l-4 border-[#94b822]">
+                <div className="w-full lg:w-1/2 min-h-screen flex flex-col items-center justify-items-start  bg-gray-50 p-4">
+                <div className="w-4/5 mx-auto h-auto my-10 self-start">
+                    <img src="./src/assets/logo.png" alt="" className="object-contain "/>
+                </div>
+                    <div className="bg-white p-6 md:p-8 rounded-2xl shadow-xl w-full max-w-md border-l-4 border-[#267ebe]">
                         <div className="text-center mb-6 md:mb-8">
                             <h1 className="text-2xl md:text-3xl font-bold text-[#267ebe] mb-2">Bienvenido</h1>
                             <p className="text-gray-600 text-sm md:text-base">Clínica Especializada La Concepción</p>
-                            <p className="text-[#94b822] text-xs md:text-sm font-medium">Sistema de Dietas Hospitalarias</p>
+                            <p className="text-white/30 text-xs md:text-sm font-medium">Sistema de Dietas Hospitalarias</p>
                         </div>
+
+                        {/* Mensaje de éxito */}
+                        {successMessage && (
+                            <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+                                <div className="flex items-center">
+                                    <svg className="w-5 h-5 text-green-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    <p className="text-green-800 text-sm font-medium">{successMessage}</p>
+                                </div>
+                            </div>
+                        )}
                         
                         <div className="space-y-4 md:space-y-6">
                             <div>

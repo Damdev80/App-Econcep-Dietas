@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import type { Patient } from "../data/patients";
-import { dietPlansStructured, type MealStructure } from '../data/dietStructure';
+import { dietPlansStructured, type MealStructure, foodPrices } from '../data/dietStructure';
 
 type MealTime = "desayuno" | "almuerzo" | "cena";
 type ComponentType = "proteina" | "acompañante" | "bebida" | "sopa";
@@ -166,6 +166,43 @@ export default function DietSelection() {
     return current[currentComponent as keyof typeof current] !== "";
   };
 
+  // Función para formatear precios en pesos colombianos
+  const formatPrice = (price: number) => {
+    return new Intl.NumberFormat('es-CO', {
+      style: 'currency',
+      currency: 'COP',
+      minimumFractionDigits: 0
+    }).format(price);
+  };
+
+  // Función para obtener el precio de un item
+  const getItemPrice = (item: string) => {
+    return foodPrices[item] || 0;
+  };
+
+  // Función para calcular el total de todas las comidas seleccionadas
+  const calculateTotal = () => {
+    let total = 0;
+    
+    // Desayuno
+    total += getItemPrice(selectedMeals.desayuno.proteina);
+    total += getItemPrice(selectedMeals.desayuno.acompañante);
+    total += getItemPrice(selectedMeals.desayuno.bebida);
+    
+    // Almuerzo
+    total += getItemPrice(selectedMeals.almuerzo.proteina);
+    total += getItemPrice(selectedMeals.almuerzo.acompañante);
+    total += getItemPrice(selectedMeals.almuerzo.bebida);
+    total += getItemPrice(selectedMeals.almuerzo.sopa);
+    
+    // Cena
+    total += getItemPrice(selectedMeals.cena.proteina);
+    total += getItemPrice(selectedMeals.cena.acompañante);
+    total += getItemPrice(selectedMeals.cena.bebida);
+    
+    return total;
+  };
+
   if (currentStep === "meal-selection") {
     const componentOptions = getComponentOptions(currentMeal, currentComponent);
     
@@ -243,7 +280,12 @@ export default function DietSelection() {
                           : 'border-gray-200 hover:border-gray-300'
                       }`}
                     >
-                      <span className="text-gray-800 font-medium">{item}</span>
+                      <div className="flex justify-between items-start">
+                        <span className="text-gray-800 font-medium flex-1">{item}</span>
+                        <span className="text-blue-600 font-bold text-sm ml-2">
+                          {formatPrice(getItemPrice(item))}
+                        </span>
+                      </div>
                     </button>
                   ))}
                 </div>
@@ -281,8 +323,8 @@ export default function DietSelection() {
       <div className="min-h-screen bg-gray-100 py-8">
         <div className="max-w-4xl mx-auto px-4">
           <div className="bg-white rounded-lg shadow-lg p-8">
-            <h1 className="text-3xl font-bold text-center mb-8 text-green-600">
-              🎉 ¡Selección de comidas completada!
+            <h1 className="text-3xl font-bold text-center mb-8 text-[#267ebe]">
+               ¡Selección de comidas completada!
             </h1>
             
             {patientData && (
@@ -304,69 +346,130 @@ export default function DietSelection() {
 
             <div className="space-y-6">
               <div className="bg-orange-50 rounded-lg p-6">
-                <h3 className="text-xl font-semibold text-orange-800 mb-4 flex items-center">
-                  🍳 Desayuno
+                <h3 className="text-xl font-semibold text-orange-800 mb-4 flex items-center justify-between">
+                  <span>🍳 Desayuno</span>
+                  <span className="text-lg">
+                    {formatPrice(
+                      getItemPrice(selectedMeals.desayuno.proteina) + 
+                      getItemPrice(selectedMeals.desayuno.acompañante) + 
+                      getItemPrice(selectedMeals.desayuno.bebida)
+                    )}
+                  </span>
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div>
                     <p className="font-medium text-gray-700">Proteína:</p>
                     <p className="text-gray-600">{selectedMeals.desayuno.proteina}</p>
+                    <p className="text-sm text-gray-500">{formatPrice(getItemPrice(selectedMeals.desayuno.proteina))}</p>
                   </div>
                   <div>
                     <p className="font-medium text-gray-700">Acompañante:</p>
                     <p className="text-gray-600">{selectedMeals.desayuno.acompañante}</p>
+                    <p className="text-sm text-gray-500">{formatPrice(getItemPrice(selectedMeals.desayuno.acompañante))}</p>
                   </div>
                   <div>
                     <p className="font-medium text-gray-700">Bebida:</p>
                     <p className="text-gray-600">{selectedMeals.desayuno.bebida}</p>
+                    <p className="text-sm text-gray-500">{formatPrice(getItemPrice(selectedMeals.desayuno.bebida))}</p>
                   </div>
                 </div>
               </div>
 
               <div className="bg-red-50 rounded-lg p-6">
-                <h3 className="text-xl font-semibold text-red-800 mb-4 flex items-center">
-                  🍲 Almuerzo
+                <h3 className="text-xl font-semibold text-red-800 mb-4 flex items-center justify-between">
+                  <span>🍲 Almuerzo</span>
+                  <span className="text-lg">
+                    {formatPrice(
+                      getItemPrice(selectedMeals.almuerzo.proteina) + 
+                      getItemPrice(selectedMeals.almuerzo.acompañante) + 
+                      getItemPrice(selectedMeals.almuerzo.bebida) + 
+                      getItemPrice(selectedMeals.almuerzo.sopa)
+                    )}
+                  </span>
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div>
                     <p className="font-medium text-gray-700">Proteína:</p>
                     <p className="text-gray-600">{selectedMeals.almuerzo.proteina}</p>
+                    <p className="text-sm text-gray-500">{formatPrice(getItemPrice(selectedMeals.almuerzo.proteina))}</p>
                   </div>
                   <div>
                     <p className="font-medium text-gray-700">Acompañante:</p>
                     <p className="text-gray-600">{selectedMeals.almuerzo.acompañante}</p>
+                    <p className="text-sm text-gray-500">{formatPrice(getItemPrice(selectedMeals.almuerzo.acompañante))}</p>
                   </div>
                   <div>
                     <p className="font-medium text-gray-700">Bebida:</p>
                     <p className="text-gray-600">{selectedMeals.almuerzo.bebida}</p>
+                    <p className="text-sm text-gray-500">{formatPrice(getItemPrice(selectedMeals.almuerzo.bebida))}</p>
                   </div>
                   <div>
                     <p className="font-medium text-gray-700">Sopa:</p>
                     <p className="text-gray-600">{selectedMeals.almuerzo.sopa}</p>
+                    <p className="text-sm text-gray-500">{formatPrice(getItemPrice(selectedMeals.almuerzo.sopa))}</p>
                   </div>
                 </div>
               </div>
 
               <div className="bg-purple-50 rounded-lg p-6">
-                <h3 className="text-xl font-semibold text-purple-800 mb-4 flex items-center">
-                  🌙 Cena
+                <h3 className="text-xl font-semibold text-purple-800 mb-4 flex items-center justify-between">
+                  <span>🌙 Cena</span>
+                  <span className="text-lg">
+                    {formatPrice(
+                      getItemPrice(selectedMeals.cena.proteina) + 
+                      getItemPrice(selectedMeals.cena.acompañante) + 
+                      getItemPrice(selectedMeals.cena.bebida)
+                    )}
+                  </span>
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div>
                     <p className="font-medium text-gray-700">Proteína:</p>
                     <p className="text-gray-600">{selectedMeals.cena.proteina}</p>
+                    <p className="text-sm text-gray-500">{formatPrice(getItemPrice(selectedMeals.cena.proteina))}</p>
                   </div>
                   <div>
                     <p className="font-medium text-gray-700">Acompañante:</p>
                     <p className="text-gray-600">{selectedMeals.cena.acompañante}</p>
+                    <p className="text-sm text-gray-500">{formatPrice(getItemPrice(selectedMeals.cena.acompañante))}</p>
                   </div>
                   <div>
                     <p className="font-medium text-gray-700">Bebida:</p>
                     <p className="text-gray-600">{selectedMeals.cena.bebida}</p>
+                    <p className="text-sm text-gray-500">{formatPrice(getItemPrice(selectedMeals.cena.bebida))}</p>
                   </div>
                 </div>
               </div>
             </div>
+
+            {/* Resumen Total */}
+            {userType === "acompañante" ? (
+              <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-6 mt-6 border-2 border-green-200">
+                <div className="flex justify-between items-center">
+                  <div>
+                    <h4 className="text-2xl font-bold text-gray-800">Total a Pagar</h4>
+                    <p className="text-gray-600 mt-1">Comidas para acompañante</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-3xl font-bold text-green-600">{formatPrice(calculateTotal())}</p>
+                    <p className="text-sm text-gray-500">Incluye desayuno, almuerzo y cena</p>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-6 mt-6 border-2 border-blue-200">
+                <div className="flex justify-between items-center">
+                  <div>
+                    <h4 className="text-2xl font-bold text-gray-800">Comidas Incluidas</h4>
+                    <p className="text-gray-600 mt-1">Cubiertas por el copago hospitalario</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-3xl font-bold text-blue-600">Sin costo</p>
+                    <p className="text-sm text-gray-500">Incluidas en tu tratamiento</p>
+                  </div>
+                </div>
+              </div>
+            )}
 
             <div className="flex justify-center space-x-4 mt-8">
               <button
@@ -379,12 +482,37 @@ export default function DietSelection() {
               >
                 Modificar selección
               </button>
-              <button
-                onClick={() => navigate('/')}
-                className="px-8 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-semibold"
-              >
-                Confirmar pedido
-              </button>
+              
+              {userType === "acompañante" ? (
+                <button
+                  onClick={() => navigate('/payment', { 
+                    state: { 
+                      userType, 
+                      patientData,
+                      selectedMeals,
+                      total: calculateTotal(),
+                      companion
+                    } 
+                  })}
+                  className="px-8 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-semibold flex items-center space-x-2"
+                >
+                  <span>💳</span>
+                  <span>Proceder al Pago</span>
+                </button>
+              ) : (
+                <button
+                  onClick={() => navigate('/', { 
+                    state: { 
+                      success: true,
+                      message: "¡Pedido confirmado! Tus comidas han sido registradas exitosamente."
+                    } 
+                  })}
+                  className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold flex items-center space-x-2"
+                >
+                  <span>✅</span>
+                  <span>Confirmar Pedido</span>
+                </button>
+              )}
             </div>
           </div>
         </div>

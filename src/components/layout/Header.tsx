@@ -30,8 +30,8 @@ export default function Header(){
                             <div className="text-sm font-medium">Servicio 24/7</div>
                             <div className="text-xs">Atención Nutricional</div>
                         </div>
-                        <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                            <IoAccessibilitySharp className="w-4 h-4 text-white" />
+                        <div className="w-8 h-8 bg-[#94b822] rounded-full flex items-center justify-center">
+                            <IoAccessibilitySharp className="w-5 h-5 text-white" />
                         </div>
                     </div>
                 </div>

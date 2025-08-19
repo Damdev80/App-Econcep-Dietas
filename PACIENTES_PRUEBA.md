@@ -7,6 +7,9 @@
 - **NUEVO**: Solo puedes elegir **UNA opción por cada comida** (desayuno, almuerzo, cena)
 - **NUEVO**: Armas el menú **paso a paso** - primero desayuno, luego almuerzo, finalmente cena
 - **NUEVO**: Interfaz de login mejorada con validaciones
+- **NUEVO**: Sistema de precios y pasarela de pago
+- **IMPORTANTE**: Los **PACIENTES** no pagan (comidas incluidas en el copago hospitalario)
+- **IMPORTANTE**: Los **ACOMPAÑANTES** sí pagan por sus comidas seleccionadas
 
 ---
 
@@ -82,6 +85,9 @@
 ✅ **Barra de progreso**: Muestra el avance en la selección del menú
 ✅ **Información completa**: Nombre, cédula, habitación, patología y teléfono
 ✅ **Sin iconos/stickers**: Interfaz limpia y profesional
+✅ **Sistema de precios**: Precios ficticios asignados a cada comida
+✅ **Pasarela de pago simulada**: Para acompañantes únicamente
+✅ **Diferenciación de costos**: Pacientes gratis (copago) vs acompañantes pagan
 
 ---
 
@@ -106,6 +112,18 @@
 - Botones de navegación (Anterior/Siguiente)
 - Confirmación visual de selecciones
 - Resumen final con todas las selecciones
+
+### **4. Sistema de Precios y Pagos**
+- Precios ficticios asignados a cada comida (proteínas, acompañantes, bebidas, sopas)
+- Precios formateados en pesos colombianos (COP)
+- **Pacientes**: Comidas incluidas en el copago hospitalario (sin costo adicional)
+- **Acompañantes**: Deben pagar por todas las comidas seleccionadas
+- Pasarela de pago simulada con múltiples métodos:
+  - 💳 Tarjeta de crédito/débito (formulario completo)
+  - 💵 Efectivo (pago en recepción)
+  - 🏦 Transferencia bancaria (datos proporcionados)
+- Confirmación de pago con número de orden generado
+- Recibo imprimible para acompañantes
 
 ---
 

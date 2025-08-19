@@ -6,7 +6,7 @@ export default function Footer() {
             <div className="container mx-auto px-4 py-8">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
                     <div className="col-span-1 md:col-span-2">
-                        <h3 className="text-lg font-bold mb-4 text-[#94b822]">Clínica Especializada La Concepción</h3>
+                        <h3 className="text-lg font-bold mb-4 text-[#fff]">Clínica Especializada La Concepción</h3>
                         <p className="text-white/80 mb-4">
                             Sistema integral de gestión de dietas hospitalarias,
                             diseñado para garantizar la mejor atención nutricional
@@ -57,7 +57,7 @@ export default function Footer() {
                     <div className="flex items-center space-x-4 mt-4 md:mt-0">
                         <span className="text-white/70 text-sm">Desarrollado con</span>
                         <div className="flex items-center space-x-1">
-                            <FaHeart className="w-4 h-4 text-red-300" />
+                            
                             <span className="text-white/70 text-sm">para nuestros pacientes</span>
                         </div>
                     </div>
